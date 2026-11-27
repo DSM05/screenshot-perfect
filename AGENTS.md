@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep profile data in public.profiles and privileges in public.user_roles; separate permissions prevent self-promotion.
+- Use the authenticated layout for session checks and child beforeLoad for database-role routing; RLS and RPC checks independently protect data.
+- Keep loan mutations in transactional PostgreSQL RPCs and request validation triggers; concurrency must not overbook copies or exceed user limits.
+- Store book and loan identifiers as integer identities and format with six digits for display; account identifiers remain Auth UUIDs.
+- Expose only account-read RPCs to signed-in users and boolean email-existence checks anonymously; never expose profile lists publicly.
+- Phase-one account pages are access destinations only; build student and administration workflows after their approved phases.
