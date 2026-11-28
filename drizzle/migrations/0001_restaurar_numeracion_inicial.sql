@@ -1,0 +1,1 @@
+do $$ begin if not exists(select 1 from public.libros) then alter sequence public.libros_libro_id_seq restart with 0; end if; if not exists(select 1 from public.prestamos) then alter sequence public.prestamos_prestamo_id_seq restart with 0; end if; end $$;

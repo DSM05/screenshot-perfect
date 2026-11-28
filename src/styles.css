@@ -31,20 +31,20 @@
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0 0 0);
-  --primary: oklch(0.4313 0.1576 328.29);
+  --primary: oklch(0.42091404 0.16620868 328.50560791);
   --primary-foreground: oklch(1 0 0);
-  --detail: oklch(0.2912 0.1173 328.26);
-  --secondary: oklch(0.934 0.021 116);
+  --detail: oklch(0.28921778 0.11963553 328.13594904);
+  --secondary: oklch(0.93368385 0.02017983 115.97465869);
   --secondary-foreground: var(--detail);
-  --muted: oklch(0.972 0.004 106);
-  --muted-foreground: oklch(0.526 0 0);
+  --muted: oklch(0.97231227 0.00396664 106.47299376);
+  --muted-foreground: oklch(0.52779583 0 0);
   --accent: var(--secondary);
   --accent-foreground: var(--detail);
   --border: oklch(0.86 0.023 328);
   --input: var(--primary);
   --ring: var(--primary);
-  --destructive: oklch(0.467 0.145 25);
-  --success: oklch(0.428 0.071 164);
+  --destructive: oklch(0.46501907 0.14702709 24.93806560);
+  --success: oklch(0.42870741 0.07291678 165.85340306);
   --radius: 8px;
 }
 @layer base {
