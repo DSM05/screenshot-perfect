@@ -15,6 +15,8 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAdministracionRouteImport } from './routes/_authenticated/administracion'
 import { Route as AuthenticatedCatalogoRouteImport } from './routes/_authenticated/catalogo'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
+import { Route as AuthenticatedLibroLibroIdRouteImport } from './routes/_authenticated/libro.$libroId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +48,17 @@ const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   path: '/inicio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLibroLibroIdRoute =
+  AuthenticatedLibroLibroIdRouteImport.update({
+    id: '/libro/$libroId',
+    path: '/libro/$libroId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,6 +66,8 @@ export interface FileRoutesByFullPath {
   '/administracion': typeof AuthenticatedAdministracionRoute
   '/catalogo': typeof AuthenticatedCatalogoRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
+  '/libro/$libroId': typeof AuthenticatedLibroLibroIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -60,6 +75,8 @@ export interface FileRoutesByTo {
   '/administracion': typeof AuthenticatedAdministracionRoute
   '/catalogo': typeof AuthenticatedCatalogoRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
+  '/libro/$libroId': typeof AuthenticatedLibroLibroIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,12 +86,28 @@ export interface FileRoutesById {
   '/_authenticated/administracion': typeof AuthenticatedAdministracionRoute
   '/_authenticated/catalogo': typeof AuthenticatedCatalogoRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
+  '/_authenticated/libro/$libroId': typeof AuthenticatedLibroLibroIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/administracion' | '/catalogo' | '/inicio'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/administracion'
+    | '/catalogo'
+    | '/inicio'
+    | '/perfil'
+    | '/libro/$libroId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/administracion' | '/catalogo' | '/inicio'
+  to:
+    | '/'
+    | '/auth'
+    | '/administracion'
+    | '/catalogo'
+    | '/inicio'
+    | '/perfil'
+    | '/libro/$libroId'
   id:
     | '__root__'
     | '/'
@@ -83,6 +116,8 @@ export interface FileRouteTypes {
     | '/_authenticated/administracion'
     | '/_authenticated/catalogo'
     | '/_authenticated/inicio'
+    | '/_authenticated/perfil'
+    | '/_authenticated/libro/$libroId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -135,6 +170,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInicioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/perfil': {
+      id: '/_authenticated/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof AuthenticatedPerfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/libro/$libroId': {
+      id: '/_authenticated/libro/$libroId'
+      path: '/libro/$libroId'
+      fullPath: '/libro/$libroId'
+      preLoaderRoute: typeof AuthenticatedLibroLibroIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -142,12 +191,16 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministracionRoute: typeof AuthenticatedAdministracionRoute
   AuthenticatedCatalogoRoute: typeof AuthenticatedCatalogoRoute
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
+  AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
+  AuthenticatedLibroLibroIdRoute: typeof AuthenticatedLibroLibroIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdministracionRoute: AuthenticatedAdministracionRoute,
   AuthenticatedCatalogoRoute: AuthenticatedCatalogoRoute,
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
+  AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
+  AuthenticatedLibroLibroIdRoute: AuthenticatedLibroLibroIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

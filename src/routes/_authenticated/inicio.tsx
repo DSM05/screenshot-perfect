@@ -1,8 +1,14 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
-import { AccountHome } from "@/components/account-home";
+import { useState } from "react";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowRight, BookOpen } from "lucide-react";
+import { LibraryShell } from "@/components/library-shell";
+import { BookCover } from "@/components/book-cover";
+import { Button } from "@/components/ui/button";
+import { myLoansQuery, recommendedQuery } from "@/lib/library-queries";
 import { pageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/_authenticated/inicio")({
-  head: () => pageHead("Mi cuenta", "Tu cuenta de estudiante en la Biblioteca UTP-CRPO."),
+  head: () => pageHead("Inicio", "Busca libros en la Biblioteca UTP-CRPO."),
   beforeLoad: ({ context }) => {
     if (context.account.rol === "administrador") throw redirect({ to: "/administracion" });
   },
@@ -10,5 +16,74 @@ export const Route = createFileRoute("/_authenticated/inicio")({
 });
 function Home() {
   const { account } = Route.useRouteContext();
-  return <AccountHome account={account} />;
+  const navigate = useNavigate();
+  const [q, setQ] = useState("");
+  const loans = useQuery(myLoansQuery(account.usuario_id));
+  const books = useQuery(recommendedQuery);
+  const active = loans.data?.filter((l) => l.estado === "activo").length ?? 0;
+  return (
+    <LibraryShell role={account.rol} name={account.nombre}>
+      <main className="page-main">
+        <section className="hero-band">
+          <div>
+            <p className="hero-kicker">Biblioteca UTP, más cerca de ti.</p>
+            <h1>Busca el libro que necesitas para las tareas.</h1>
+            <p>Explora el catálogo y encuentra lo que necesitas para aprender.</p>
+            <form
+              className="search-bar on-hero"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void navigate({ to: "/catalogo", search: { q: q.trim() || undefined } });
+              }}
+            >
+              <input aria-label="Buscar libros" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Título, autor o palabra clave" />
+              <Button type="submit">Buscar <ArrowRight /></Button>
+            </form>
+          </div>
+          <aside className="hours">
+            <span>ABIERTO HOY</span>
+            <strong>7:00 — 21:00</strong>
+            <p>Consulta en sala<br />y préstamo a domicilio</p>
+          </aside>
+        </section>
+        <section className="greeting-row">
+          <div>
+            <h2>Hola, {account.nombre}</h2>
+            <p>Todo listo para seguir aprendiendo.</p>
+          </div>
+          <div className="soft-card">
+            <strong>{loans.isLoading ? "…" : active} {active === 1 ? "préstamo activo" : "préstamos activos"}</strong>
+            <Link to="/perfil">Ver mi perfil <ArrowRight /></Link>
+          </div>
+        </section>
+        <div className="section-title">
+          <h2>Te puede interesar:</h2>
+          <Link to="/catalogo">Explorar catálogo <ArrowRight /></Link>
+        </div>
+        {books.data && books.data.length === 0 ? (
+          <section className="empty-state">
+            <BookOpen />
+            <h2>Aún no hay libros en el catálogo</h2>
+            <p>Vuelve pronto: la biblioteca está registrando nuevos títulos.</p>
+          </section>
+        ) : (
+          <div className="recommend-grid">
+            {books.data?.map((b) => (
+              <article key={b.libro_id} className="recommend-card">
+                <BookCover url={b.portada_url} title={b.titulo} />
+                <div>
+                  <span className="mini-label">LECTURA RECOMENDADA · {b.area_conocimiento.toUpperCase()}</span>
+                  <h3>{b.titulo}</h3>
+                  <p>{b.autor}</p>
+                  <span className="chip">disponible</span>
+                  <Link to="/libro/$libroId" params={{ libroId: String(b.libro_id) }} className="text-link">Ver libro <ArrowRight /></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+        <p className="first-visit"><strong>¿Primera visita?</strong> Presenta tu credencial universitaria para solicitar hasta 3 libros por 14 días.</p>
+      </main>
+    </LibraryShell>
+  );
 }
