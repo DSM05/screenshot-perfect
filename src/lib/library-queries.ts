@@ -1,4 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
+import { notFound } from "@tanstack/react-router";
+import { cleanSearch, rankBooks } from "@/lib/library";
 import { supabase } from "@/integrations/supabase/client";
 export type Book = {
   libro_id: number;
@@ -33,27 +35,36 @@ export const myLoansQuery = (usuarioId: string) =>
     queryFn: async (): Promise<Loan[]> => {
       const { data, error } = await supabase
         .from("prestamos_detalle")
-        .select("prestamo_id,libro_id,estado,fecha_prestamo,fecha_limite,fecha_devolucion,vencido,dias_atraso")
+        .select(
+          "prestamo_id,libro_id,estado,fecha_prestamo,fecha_limite,fecha_devolucion,vencido,dias_atraso",
+        )
         .eq("usuario_id", usuarioId)
         .order("fecha_solicitud", { ascending: false });
       if (error) throw error;
-      const ids = [...new Set(data.map((p) => p.libro_id!))];
+      const valid = data.filter(
+        (p): p is typeof p & { libro_id: number; prestamo_id: number; estado: string } =>
+          p.libro_id !== null && p.prestamo_id !== null && p.estado !== null,
+      );
+      const ids = [...new Set(valid.map((p) => p.libro_id))];
       const books = new Map<number, Pick<Book, "titulo" | "autor">>();
       if (ids.length) {
-        const { data: rows, error: e } = await supabase.from("libros").select("libro_id,titulo,autor").in("libro_id", ids);
+        const { data: rows, error: e } = await supabase
+          .from("libros")
+          .select("libro_id,titulo,autor")
+          .in("libro_id", ids);
         if (e) throw e;
         rows.forEach((b) => books.set(b.libro_id, b));
       }
-      return data.map((p) => ({
-        prestamo_id: p.prestamo_id!,
-        libro_id: p.libro_id!,
-        estado: p.estado!,
+      return valid.map((p) => ({
+        prestamo_id: p.prestamo_id,
+        libro_id: p.libro_id,
+        estado: p.estado,
         fecha_prestamo: p.fecha_prestamo,
         fecha_limite: p.fecha_limite,
         fecha_devolucion: p.fecha_devolucion,
         vencido: !!p.vencido,
         dias_atraso: p.dias_atraso ?? 0,
-        libro: books.get(p.libro_id!) ?? null,
+        libro: books.get(p.libro_id) ?? null,
       }));
     },
   });
@@ -75,31 +86,60 @@ export const areasQuery = queryOptions({
   queryFn: async () => {
     const { data, error } = await supabase.from("libros").select("area_conocimiento");
     if (error) throw error;
-    return [...new Set(data.map((d) => d.area_conocimiento))].sort((a, b) => a.localeCompare(b, "es"));
+    return [...new Set(data.map((d) => d.area_conocimiento))].sort((a, b) =>
+      a.localeCompare(b, "es"),
+    );
   },
 });
-export const catalogQuery = (q: string, area: string, disponibles: boolean, page: number, size: number) =>
+export const catalogQuery = (
+  q: string,
+  area: string,
+  disponibles: boolean,
+  page: number,
+  size: number,
+) =>
   queryOptions({
-    queryKey: ["libros", "catalogo", q, area, disponibles, page],
+    queryKey: ["libros", "catalogo", q, area, disponibles, page, size],
     queryFn: async () => {
-      let query = supabase.from("libros").select(bookColumns, { count: "exact" });
-      if (q) {
-        const t = `%${q}%`;
-        query = query.or(`titulo.ilike.${t},autor.ilike.${t},descripcion.ilike.${t},area_conocimiento.ilike.${t},editorial.ilike.${t}`);
+      // Fetch matching rows in batches so relevance ordering precedes pagination.
+      const matches: Book[] = [];
+      const term = cleanSearch(q);
+      for (let offset = 0; ; offset += 500) {
+        let query = supabase.from("libros").select(bookColumns);
+        if (term) {
+          const t = `%${term}%`;
+          query = query.or(
+            `titulo.ilike.${t},autor.ilike.${t},descripcion.ilike.${t},area_conocimiento.ilike.${t},editorial.ilike.${t}`,
+          );
+        }
+        if (area) query = query.eq("area_conocimiento", area);
+        if (disponibles) query = query.gt("copias_disponibles", 0);
+        const { data, error } = await query.order("libro_id").range(offset, offset + 499);
+        if (error) throw error;
+        matches.push(...data);
+        if (data.length < 500) break;
       }
-      if (area) query = query.eq("area_conocimiento", area);
-      if (disponibles) query = query.gt("copias_disponibles", 0);
-      const { data, error, count } = await query.order("titulo").range((page - 1) * size, page * size - 1);
-      if (error) throw error;
-      return { books: data as Book[], total: count ?? 0 };
+      const ranked = rankBooks(matches, term);
+      const total = ranked.length;
+      const currentPage = Math.min(page, Math.max(1, Math.ceil(total / size)));
+      return {
+        books: ranked.slice((currentPage - 1) * size, currentPage * size),
+        total,
+        currentPage,
+      };
     },
   });
 export const bookQuery = (libroId: number) =>
   queryOptions({
     queryKey: ["libros", "ficha", libroId],
     queryFn: async () => {
-      const { data, error } = await supabase.from("libros").select(bookColumns).eq("libro_id", libroId).maybeSingle();
+      const { data, error } = await supabase
+        .from("libros")
+        .select(bookColumns)
+        .eq("libro_id", libroId)
+        .maybeSingle();
       if (error) throw error;
-      return data as Book | null;
+      if (!data) throw notFound();
+      return data;
     },
   });

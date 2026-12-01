@@ -35,4 +35,7 @@ use the editor.
 - Keep loan mutations in transactional PostgreSQL RPCs and request validation triggers; concurrency must not overbook copies or exceed user limits.
 - Store book and loan identifiers as integer identities and format with six digits for display; account identifiers remain Auth UUIDs.
 - Expose only account-read RPCs to signed-in users and boolean email-existence checks anonymously; never expose profile lists publicly.
-- Phase-one account pages are access destinations only; build student and administration workflows after their approved phases.
+- Student screens use authenticated route loaders and React Query with the browser client; existing RLS and transactional RPCs remain the authority for access and loan mutations.
+- Read loan status from the existing security-invoker loan-details view; do not replace the view when building student screens.
+- Keep catalog search, filters and pagination in the URL so navigation preserves results.
+- Administration remains an access destination until its phase is explicitly approved.

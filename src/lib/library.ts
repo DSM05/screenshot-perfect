@@ -11,7 +11,8 @@ function days(a: string, b: string) {
 }
 export function loanStatus(fechaLimite: string, today: string) {
   const left = days(fechaLimite, today);
-  if (left < 0) return { label: `Vencido · ${-left} ${-left === 1 ? "día" : "días"}`, tone: "danger" as const };
+  if (left < 0)
+    return { label: `Vencido · ${-left} ${-left === 1 ? "día" : "días"}`, tone: "danger" as const };
   if (left <= 3) return { label: "Por vencer", tone: "warning" as const };
   return { label: "En plazo", tone: "ok" as const };
 }
@@ -22,14 +23,9 @@ export function formatDate(date: string | null) {
     .replace(".", "");
 }
 export function cleanSearch(text: string) {
-  return text.replace(/[,()%*\\]/g, " ").trim();
+  return text.replace(/[,()%*\\".]/g, " ").trim();
 }
-export type BookAction =
-  | "prestado"
-  | "pendiente"
-  | "limite"
-  | "agotado"
-  | "solicitar";
+export type BookAction = "prestado" | "pendiente" | "limite" | "agotado" | "solicitar";
 export function bookAction(input: {
   disponibles: number;
   estadoPropio: string | null;
@@ -40,4 +36,26 @@ export function bookAction(input: {
   if (input.abiertos >= MAX_LIBROS) return "limite";
   if (input.disponibles <= 0) return "agotado";
   return "solicitar";
+}
+
+export function rankBooks<T extends { titulo: string; autor: string }>(books: T[], q: string): T[] {
+  const normalize = (s: string) =>
+    s
+      .toLocaleLowerCase("es")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  const term = normalize(q);
+  const score = (b: T) =>
+    term
+      ? normalize(b.titulo) === term
+        ? 4
+        : normalize(b.titulo).startsWith(term)
+          ? 3
+          : normalize(b.titulo).includes(term)
+            ? 2
+            : normalize(b.autor).includes(term)
+              ? 1
+              : 0
+      : 0;
+  return [...books].sort((a, b) => score(b) - score(a) || a.titulo.localeCompare(b.titulo, "es"));
 }
