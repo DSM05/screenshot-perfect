@@ -6,20 +6,12 @@ import { LibraryShell } from "@/components/library-shell";
 import { BookCover } from "@/components/book-cover";
 import { Button } from "@/components/ui/button";
 import { areasQuery, catalogQuery } from "@/lib/library-queries";
-import { cleanSearch, PAGE_SIZE } from "@/lib/library";
+import { catalogSearch, cleanSearch, PAGE_SIZE } from "@/lib/library";
 import { LibraryError, LibraryNotFound } from "@/components/library-feedback";
 import { pageHead } from "@/lib/page-head";
-type Search = { q?: string; area?: string; disp?: boolean; page?: number };
 export const Route = createFileRoute("/_authenticated/catalogo")({
   head: () => pageHead("Catálogo", "Catálogo de la Biblioteca UTP-CRPO."),
-  validateSearch: (s: Record<string, unknown>): Search => ({
-    ...(typeof s["q"] === "string" && s["q"] ? { q: s["q"] } : {}),
-    ...(typeof s["area"] === "string" && s["area"] ? { area: s["area"] } : {}),
-    ...(s["disp"] === true || s["disp"] === "true" ? { disp: true } : {}),
-    ...(Number.isFinite(Number(s["page"])) && Number(s["page"]) > 1
-      ? { page: Math.min(100000, Math.floor(Number(s["page"]))) }
-      : {}),
-  }),
+  validateSearch: catalogSearch,
   loaderDeps: ({ search }) => search,
   loader: ({ context, deps }) =>
     Promise.all([
@@ -182,7 +174,11 @@ function Catalog() {
                       </span>
                     </div>
                     <Button asChild variant="secondary" className="soft-button">
-                      <Link to="/libro/$libroId" params={{ libroId: String(b.libro_id) }}>
+                      <Link
+                        to="/libro/$libroId"
+                        params={{ libroId: String(b.libro_id) }}
+                        search={search}
+                      >
                         Ver libro <ArrowRight />
                       </Link>
                     </Button>

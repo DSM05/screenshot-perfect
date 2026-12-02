@@ -6,10 +6,11 @@ import { BookCover } from "@/components/book-cover";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { bookQuery, myLoansQuery } from "@/lib/library-queries";
-import { bookAction, formatDate, formatId, MAX_LIBROS } from "@/lib/library";
+import { catalogSearch, bookAction, formatDate, formatId, MAX_LIBROS } from "@/lib/library";
 import { LibraryError, LibraryNotFound } from "@/components/library-feedback";
 import { pageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/_authenticated/libro/$libroId")({
+  validateSearch: catalogSearch,
   loader: async ({ context, params }) => {
     if (!/^\d+$/.test(params.libroId) || Number(params.libroId) > 2147483647) throw notFound();
     const [book] = await Promise.all([
@@ -45,6 +46,7 @@ export const Route = createFileRoute("/_authenticated/libro/$libroId")({
 function BookPage() {
   const { account } = Route.useRouteContext();
   const { libroId } = Route.useParams();
+  const search = Route.useSearch();
   const id = Number(libroId);
   const queryClient = useQueryClient();
   const book = useSuspenseQuery(bookQuery(id));
@@ -78,7 +80,7 @@ function BookPage() {
       <main className="page-main">
         <div className="book-top">
           <Button asChild variant="link" className="back-link">
-            <Link to="/catalogo">
+            <Link to="/catalogo" search={search}>
               <ArrowLeft /> Volver a resultados
             </Link>
           </Button>

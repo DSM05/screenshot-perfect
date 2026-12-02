@@ -59,3 +59,15 @@ export function rankBooks<T extends { titulo: string; autor: string }>(books: T[
       : 0;
   return [...books].sort((a, b) => score(b) - score(a) || a.titulo.localeCompare(b.titulo, "es"));
 }
+
+export type CatalogSearch = { q?: string; area?: string; disp?: boolean; page?: number };
+export function catalogSearch(s: Record<string, unknown>): CatalogSearch {
+  return {
+    ...(typeof s["q"] === "string" && s["q"] ? { q: s["q"] } : {}),
+    ...(typeof s["area"] === "string" && s["area"] ? { area: s["area"] } : {}),
+    ...(s["disp"] === true || s["disp"] === "true" ? { disp: true } : {}),
+    ...(Number.isFinite(Number(s["page"])) && Number(s["page"]) > 1
+      ? { page: Math.min(100000, Math.floor(Number(s["page"]))) }
+      : {}),
+  };
+}
