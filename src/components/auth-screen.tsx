@@ -40,7 +40,9 @@ function PasswordField({
           {visible ? <EyeOff /> : <Eye />}
         </Button>
       </div>
-      {signup && <p className="field-hint">Usa al menos 8 caracteres.</p>}
+      {signup && (
+        <p className="field-hint">Usa al menos 8 caracteres y evita contraseñas comunes o fáciles de adivinar.</p>
+      )}
     </div>
   );
 }
@@ -119,9 +121,11 @@ export function AuthScreen() {
       });
       if (error)
         throw new Error(
-          error.message.includes("already")
-            ? "Este correo ya está registrado"
-            : "No pudimos crear tu cuenta. Revisa tus datos e inténtalo de nuevo.",
+          error.code === "weak_password"
+            ? "Esta contraseña es demasiado común o fácil de adivinar. Elige otra más segura e inténtalo de nuevo."
+            : error.message.includes("already")
+              ? "Este correo ya está registrado"
+              : "No pudimos crear tu cuenta. Revisa tus datos e inténtalo de nuevo.",
         );
       if (!data.session)
         throw new Error("Tu cuenta fue creada, pero no se pudo iniciar sesión automáticamente.");
