@@ -3,5 +3,5 @@
 - [x] Perfiles: solo nombre, correo y teléfono; eliminar matrícula del registro.
 - [x] Identificadores: libros y préstamos numéricos desde 000000; usuarios UUID.
 - [x] Fase 2: Inicio, Catálogo, ficha con solicitud y perfil con historial; verificados con estudiante temporal.
-- [ ] Fase 3: vista del administrador (espera revisión de Fase 2).
+- [ ] Fase 3: Inicio y búsqueda, Catálogo y edición de libros, Usuarios y perfiles, Notificaciones y gestión de préstamos (aprobada, en curso).
 - [ ] Fase 4: pulido visual (espera revisión de Fase 3).

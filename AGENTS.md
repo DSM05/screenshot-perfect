@@ -38,4 +38,6 @@ use the editor.
 - Student screens use authenticated route loaders and React Query with the browser client; existing RLS and transactional RPCs remain the authority for access and loan mutations.
 - Read loan status from the existing security-invoker loan-details view; do not replace the view when building student screens.
 - Keep catalog search, filters and pagination in the URL so navigation preserves results.
-- Administration remains an access destination until its phase is explicitly approved.
+- Administration uses a protected parent layout and loader-backed React Query screens; RLS and administrator-checked RPCs authorize every mutation independently.
+- Bibliographic edits never write inventory counters; transactional inventory RPCs preserve checked-out copies, and referenced books cannot be deleted because loan history must remain intact.
+- Administrator email edits run in an authenticated server function to keep Auth and profile email aligned; never expose privileged clients to the browser.

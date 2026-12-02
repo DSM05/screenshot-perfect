@@ -30,6 +30,7 @@ export type Database = {
           portada_url: string | null
           titulo: string
         }
+        ComputedFields: never
         Insert: {
           anio?: number | null
           area_conocimiento: string
@@ -75,6 +76,7 @@ export type Database = {
           ultimo_recordatorio: string | null
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           estado?: string
           fecha_devolucion?: string | null
@@ -124,6 +126,7 @@ export type Database = {
           telefono: string | null
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           correo_institucional: string
@@ -146,6 +149,7 @@ export type Database = {
           usuario_id: string
           usuario_rol_id: number
         }
+        ComputedFields: never
         Insert: {
           rol?: Database["public"]["Enums"]["app_role"]
           usuario_id: string
@@ -175,6 +179,7 @@ export type Database = {
           usuario_id: string | null
           vencido: boolean | null
         }
+        ComputedFields: never
         Insert: {
           dias_atraso?: never
           estado?: string | null
@@ -225,13 +230,18 @@ export type Database = {
       aprobar_solicitud: { Args: { prestamo: number }; Returns: undefined }
       correo_registrado: { Args: { correo: string }; Returns: boolean }
       devolver_libro: { Args: { prestamo: number }; Returns: undefined }
-      es_administrador: { Args: never; Returns: boolean }
+      eliminar_libro: { Args: { libro: number }; Returns: undefined }
+      es_administrador: { Args: Record<PropertyKey, never>; Returns: boolean }
       gestionar_ejemplares: {
         Args: { libro: number; total: number }
         Returns: undefined
       }
+      marcar_notificaciones_leidas: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       mi_cuenta: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           activo: boolean
           correo_institucional: string
@@ -242,6 +252,17 @@ export type Database = {
         }[]
       }
       rechazar_solicitud: { Args: { prestamo: number }; Returns: undefined }
+      recordar_prestamo: { Args: { prestamo: number }; Returns: undefined }
+      resumen_administracion: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          activos: number
+          ejemplares: number
+          no_leidas: number
+          solicitados: number
+          vencidos: number
+        }[]
+      }
       solicitar_libro: { Args: { libro: number }; Returns: number }
     }
     Enums: {
