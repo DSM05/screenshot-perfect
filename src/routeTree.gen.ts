@@ -16,7 +16,14 @@ import { Route as AuthenticatedAdministracionRouteImport } from './routes/_authe
 import { Route as AuthenticatedCatalogoRouteImport } from './routes/_authenticated/catalogo'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
+import { Route as AuthenticatedAdministracionIndexRouteImport } from './routes/_authenticated/administracion.index'
+import { Route as AuthenticatedAdministracionCatalogoRouteImport } from './routes/_authenticated/administracion.catalogo'
+import { Route as AuthenticatedAdministracionNotificacionesRouteImport } from './routes/_authenticated/administracion.notificaciones'
+import { Route as AuthenticatedAdministracionRegistrarLibroRouteImport } from './routes/_authenticated/administracion.registrar-libro'
+import { Route as AuthenticatedAdministracionUsuariosRouteImport } from './routes/_authenticated/administracion.usuarios'
 import { Route as AuthenticatedLibroLibroIdRouteImport } from './routes/_authenticated/libro.$libroId'
+import { Route as AuthenticatedAdministracionLibrosLibroIdRouteImport } from './routes/_authenticated/administracion.libros.$libroId'
+import { Route as AuthenticatedAdministracionUsuariosUsuarioIdRouteImport } from './routes/_authenticated/administracion.usuarios_.$usuarioId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,41 +60,103 @@ const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
   path: '/perfil',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdministracionIndexRoute =
+  AuthenticatedAdministracionIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAdministracionRoute,
+  } as any)
+const AuthenticatedAdministracionCatalogoRoute =
+  AuthenticatedAdministracionCatalogoRouteImport.update({
+    id: '/catalogo',
+    path: '/catalogo',
+    getParentRoute: () => AuthenticatedAdministracionRoute,
+  } as any)
+const AuthenticatedAdministracionNotificacionesRoute =
+  AuthenticatedAdministracionNotificacionesRouteImport.update({
+    id: '/notificaciones',
+    path: '/notificaciones',
+    getParentRoute: () => AuthenticatedAdministracionRoute,
+  } as any)
+const AuthenticatedAdministracionRegistrarLibroRoute =
+  AuthenticatedAdministracionRegistrarLibroRouteImport.update({
+    id: '/registrar-libro',
+    path: '/registrar-libro',
+    getParentRoute: () => AuthenticatedAdministracionRoute,
+  } as any)
+const AuthenticatedAdministracionUsuariosRoute =
+  AuthenticatedAdministracionUsuariosRouteImport.update({
+    id: '/usuarios',
+    path: '/usuarios',
+    getParentRoute: () => AuthenticatedAdministracionRoute,
+  } as any)
 const AuthenticatedLibroLibroIdRoute =
   AuthenticatedLibroLibroIdRouteImport.update({
     id: '/libro/$libroId',
     path: '/libro/$libroId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdministracionLibrosLibroIdRoute =
+  AuthenticatedAdministracionLibrosLibroIdRouteImport.update({
+    id: '/libros/$libroId',
+    path: '/libros/$libroId',
+    getParentRoute: () => AuthenticatedAdministracionRoute,
+  } as any)
+const AuthenticatedAdministracionUsuariosUsuarioIdRoute =
+  AuthenticatedAdministracionUsuariosUsuarioIdRouteImport.update({
+    id: '/usuarios_/$usuarioId',
+    path: '/usuarios/$usuarioId',
+    getParentRoute: () => AuthenticatedAdministracionRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/administracion': typeof AuthenticatedAdministracionRoute
+  '/administracion': typeof AuthenticatedAdministracionRouteWithChildren
   '/catalogo': typeof AuthenticatedCatalogoRoute
   '/inicio': typeof AuthenticatedInicioRoute
   '/perfil': typeof AuthenticatedPerfilRoute
+  '/administracion/catalogo': typeof AuthenticatedAdministracionCatalogoRoute
+  '/administracion/notificaciones': typeof AuthenticatedAdministracionNotificacionesRoute
+  '/administracion/registrar-libro': typeof AuthenticatedAdministracionRegistrarLibroRoute
+  '/administracion/usuarios': typeof AuthenticatedAdministracionUsuariosRoute
   '/libro/$libroId': typeof AuthenticatedLibroLibroIdRoute
+  '/administracion/': typeof AuthenticatedAdministracionIndexRoute
+  '/administracion/libros/$libroId': typeof AuthenticatedAdministracionLibrosLibroIdRoute
+  '/administracion/usuarios/$usuarioId': typeof AuthenticatedAdministracionUsuariosUsuarioIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/administracion': typeof AuthenticatedAdministracionRoute
   '/catalogo': typeof AuthenticatedCatalogoRoute
   '/inicio': typeof AuthenticatedInicioRoute
   '/perfil': typeof AuthenticatedPerfilRoute
+  '/administracion/catalogo': typeof AuthenticatedAdministracionCatalogoRoute
+  '/administracion/notificaciones': typeof AuthenticatedAdministracionNotificacionesRoute
+  '/administracion/registrar-libro': typeof AuthenticatedAdministracionRegistrarLibroRoute
+  '/administracion/usuarios': typeof AuthenticatedAdministracionUsuariosRoute
   '/libro/$libroId': typeof AuthenticatedLibroLibroIdRoute
+  '/administracion': typeof AuthenticatedAdministracionIndexRoute
+  '/administracion/libros/$libroId': typeof AuthenticatedAdministracionLibrosLibroIdRoute
+  '/administracion/usuarios/$usuarioId': typeof AuthenticatedAdministracionUsuariosUsuarioIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
-  '/_authenticated/administracion': typeof AuthenticatedAdministracionRoute
+  '/_authenticated/administracion': typeof AuthenticatedAdministracionRouteWithChildren
   '/_authenticated/catalogo': typeof AuthenticatedCatalogoRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
+  '/_authenticated/administracion/catalogo': typeof AuthenticatedAdministracionCatalogoRoute
+  '/_authenticated/administracion/notificaciones': typeof AuthenticatedAdministracionNotificacionesRoute
+  '/_authenticated/administracion/registrar-libro': typeof AuthenticatedAdministracionRegistrarLibroRoute
+  '/_authenticated/administracion/usuarios': typeof AuthenticatedAdministracionUsuariosRoute
   '/_authenticated/libro/$libroId': typeof AuthenticatedLibroLibroIdRoute
+  '/_authenticated/administracion/': typeof AuthenticatedAdministracionIndexRoute
+  '/_authenticated/administracion/libros/$libroId': typeof AuthenticatedAdministracionLibrosLibroIdRoute
+  '/_authenticated/administracion/usuarios_/$usuarioId': typeof AuthenticatedAdministracionUsuariosUsuarioIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -98,16 +167,29 @@ export interface FileRouteTypes {
     | '/catalogo'
     | '/inicio'
     | '/perfil'
+    | '/administracion/catalogo'
+    | '/administracion/notificaciones'
+    | '/administracion/registrar-libro'
+    | '/administracion/usuarios'
     | '/libro/$libroId'
+    | '/administracion/'
+    | '/administracion/libros/$libroId'
+    | '/administracion/usuarios/$usuarioId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
-    | '/administracion'
     | '/catalogo'
     | '/inicio'
     | '/perfil'
+    | '/administracion/catalogo'
+    | '/administracion/notificaciones'
+    | '/administracion/registrar-libro'
+    | '/administracion/usuarios'
     | '/libro/$libroId'
+    | '/administracion'
+    | '/administracion/libros/$libroId'
+    | '/administracion/usuarios/$usuarioId'
   id:
     | '__root__'
     | '/'
@@ -117,7 +199,14 @@ export interface FileRouteTypes {
     | '/_authenticated/catalogo'
     | '/_authenticated/inicio'
     | '/_authenticated/perfil'
+    | '/_authenticated/administracion/catalogo'
+    | '/_authenticated/administracion/notificaciones'
+    | '/_authenticated/administracion/registrar-libro'
+    | '/_authenticated/administracion/usuarios'
     | '/_authenticated/libro/$libroId'
+    | '/_authenticated/administracion/'
+    | '/_authenticated/administracion/libros/$libroId'
+    | '/_authenticated/administracion/usuarios_/$usuarioId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -177,6 +266,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPerfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administracion/': {
+      id: '/_authenticated/administracion/'
+      path: '/'
+      fullPath: '/administracion/'
+      preLoaderRoute: typeof AuthenticatedAdministracionIndexRouteImport
+      parentRoute: typeof AuthenticatedAdministracionRoute
+    }
+    '/_authenticated/administracion/catalogo': {
+      id: '/_authenticated/administracion/catalogo'
+      path: '/catalogo'
+      fullPath: '/administracion/catalogo'
+      preLoaderRoute: typeof AuthenticatedAdministracionCatalogoRouteImport
+      parentRoute: typeof AuthenticatedAdministracionRoute
+    }
+    '/_authenticated/administracion/notificaciones': {
+      id: '/_authenticated/administracion/notificaciones'
+      path: '/notificaciones'
+      fullPath: '/administracion/notificaciones'
+      preLoaderRoute: typeof AuthenticatedAdministracionNotificacionesRouteImport
+      parentRoute: typeof AuthenticatedAdministracionRoute
+    }
+    '/_authenticated/administracion/registrar-libro': {
+      id: '/_authenticated/administracion/registrar-libro'
+      path: '/registrar-libro'
+      fullPath: '/administracion/registrar-libro'
+      preLoaderRoute: typeof AuthenticatedAdministracionRegistrarLibroRouteImport
+      parentRoute: typeof AuthenticatedAdministracionRoute
+    }
+    '/_authenticated/administracion/usuarios': {
+      id: '/_authenticated/administracion/usuarios'
+      path: '/usuarios'
+      fullPath: '/administracion/usuarios'
+      preLoaderRoute: typeof AuthenticatedAdministracionUsuariosRouteImport
+      parentRoute: typeof AuthenticatedAdministracionRoute
+    }
     '/_authenticated/libro/$libroId': {
       id: '/_authenticated/libro/$libroId'
       path: '/libro/$libroId'
@@ -184,11 +308,58 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLibroLibroIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/administracion/libros/$libroId': {
+      id: '/_authenticated/administracion/libros/$libroId'
+      path: '/libros/$libroId'
+      fullPath: '/administracion/libros/$libroId'
+      preLoaderRoute: typeof AuthenticatedAdministracionLibrosLibroIdRouteImport
+      parentRoute: typeof AuthenticatedAdministracionRoute
+    }
+    '/_authenticated/administracion/usuarios_/$usuarioId': {
+      id: '/_authenticated/administracion/usuarios_/$usuarioId'
+      path: '/usuarios/$usuarioId'
+      fullPath: '/administracion/usuarios/$usuarioId'
+      preLoaderRoute: typeof AuthenticatedAdministracionUsuariosUsuarioIdRouteImport
+      parentRoute: typeof AuthenticatedAdministracionRoute
+    }
   }
 }
 
+interface AuthenticatedAdministracionRouteChildren {
+  AuthenticatedAdministracionCatalogoRoute: typeof AuthenticatedAdministracionCatalogoRoute
+  AuthenticatedAdministracionNotificacionesRoute: typeof AuthenticatedAdministracionNotificacionesRoute
+  AuthenticatedAdministracionRegistrarLibroRoute: typeof AuthenticatedAdministracionRegistrarLibroRoute
+  AuthenticatedAdministracionUsuariosRoute: typeof AuthenticatedAdministracionUsuariosRoute
+  AuthenticatedAdministracionIndexRoute: typeof AuthenticatedAdministracionIndexRoute
+  AuthenticatedAdministracionLibrosLibroIdRoute: typeof AuthenticatedAdministracionLibrosLibroIdRoute
+  AuthenticatedAdministracionUsuariosUsuarioIdRoute: typeof AuthenticatedAdministracionUsuariosUsuarioIdRoute
+}
+
+const AuthenticatedAdministracionRouteChildren: AuthenticatedAdministracionRouteChildren =
+  {
+    AuthenticatedAdministracionCatalogoRoute:
+      AuthenticatedAdministracionCatalogoRoute,
+    AuthenticatedAdministracionNotificacionesRoute:
+      AuthenticatedAdministracionNotificacionesRoute,
+    AuthenticatedAdministracionRegistrarLibroRoute:
+      AuthenticatedAdministracionRegistrarLibroRoute,
+    AuthenticatedAdministracionUsuariosRoute:
+      AuthenticatedAdministracionUsuariosRoute,
+    AuthenticatedAdministracionIndexRoute:
+      AuthenticatedAdministracionIndexRoute,
+    AuthenticatedAdministracionLibrosLibroIdRoute:
+      AuthenticatedAdministracionLibrosLibroIdRoute,
+    AuthenticatedAdministracionUsuariosUsuarioIdRoute:
+      AuthenticatedAdministracionUsuariosUsuarioIdRoute,
+  }
+
+const AuthenticatedAdministracionRouteWithChildren =
+  AuthenticatedAdministracionRoute._addFileChildren(
+    AuthenticatedAdministracionRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAdministracionRoute: typeof AuthenticatedAdministracionRoute
+  AuthenticatedAdministracionRoute: typeof AuthenticatedAdministracionRouteWithChildren
   AuthenticatedCatalogoRoute: typeof AuthenticatedCatalogoRoute
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
@@ -196,7 +367,8 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAdministracionRoute: AuthenticatedAdministracionRoute,
+  AuthenticatedAdministracionRoute:
+    AuthenticatedAdministracionRouteWithChildren,
   AuthenticatedCatalogoRoute: AuthenticatedCatalogoRoute,
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,

@@ -40,6 +40,17 @@ export function LibraryShell({ children, role, name }: { children: ReactNode; ro
             <Link to="/perfil" activeProps={{ className: "active" }}>Mi perfil</Link>
           </nav>
         )}
+        {role === "administrador" && (
+          <>
+            <span className="admin-badge">ADMINISTRACIÓN</span>
+            <nav className="main-nav admin-nav" aria-label="Administración">
+              <Link to="/administracion" activeOptions={{ exact: true }} activeProps={{ className: "active" }}>Inicio</Link>
+              <Link to="/administracion/catalogo" activeProps={{ className: "active" }}>Catálogo</Link>
+              <Link to="/administracion/usuarios" activeProps={{ className: "active" }}>Usuarios</Link>
+              <Link to="/administracion/notificaciones" activeProps={{ className: "active" }}>Notificaciones</Link>
+            </nav>
+          </>
+        )}
         {role ? (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -73,6 +84,14 @@ export function LibraryShell({ children, role, name }: { children: ReactNode; ro
           <Link to="/inicio" activeProps={{ className: "active" }}>Inicio</Link>
           <Link to="/catalogo" activeProps={{ className: "active" }}>Catálogo</Link>
           <Link to="/perfil" activeProps={{ className: "active" }}>Mi perfil</Link>
+        </nav>
+      )}
+      {role === "administrador" && (
+        <nav className="mobile-nav admin-mobile-nav" aria-label="Secciones de administración">
+          <Link to="/administracion" activeOptions={{ exact: true }} activeProps={{ className: "active" }}>Inicio</Link>
+          <Link to="/administracion/catalogo" activeProps={{ className: "active" }}>Catálogo</Link>
+          <Link to="/administracion/usuarios" activeProps={{ className: "active" }}>Usuarios</Link>
+          <Link to="/administracion/notificaciones" activeProps={{ className: "active" }}>Notificaciones</Link>
         </nav>
       )}
       {children}
