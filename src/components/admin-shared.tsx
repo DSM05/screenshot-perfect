@@ -20,7 +20,7 @@ export function AdminPager({ page, total, size, onPage }: { page: number; total:
   const pages = Math.max(1, Math.ceil(total / size));
   return <div className="pager"><span>Mostrando {total ? (page - 1) * size + 1 : 0}–{Math.min(page * size, total)} de {total}</span><div><Button variant="outline" disabled={page <= 1} onClick={() => onPage(page - 1)}><ArrowLeft /> Anterior</Button><span className="page-counter">Página {page} de {pages}</span><Button variant="outline" disabled={page >= pages} onClick={() => onPage(page + 1)}>Siguiente <ArrowRight /></Button></div></div>;
 }
-export function useAdminMutation<T>(action: (input: T) => Promise<unknown>, message: string | ((input: T) => string), onDone?: () => void) {
+export function useAdminMutation<T = void>(action: (input: T) => Promise<unknown>, message: string | ((input: T) => string), onDone?: () => void) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: action,
@@ -29,7 +29,7 @@ export function useAdminMutation<T>(action: (input: T) => Promise<unknown>, mess
       await Promise.all([client.invalidateQueries({ queryKey: ["admin"] }), client.invalidateQueries({ queryKey: ["libros"] }), client.invalidateQueries({ queryKey: ["mis-prestamos"] })]);
       onDone?.();
     },
-    onError: (error) => toast.error(error instanceof Error ? error.message : typeof error === "object" && error && "message" in error ? String(error.message) : "No pudimos completar la acción. Inténtalo de nuevo."),
+    onError: (error: unknown) => toast.error(error instanceof Error ? error.message : typeof error === "object" && error && "message" in error ? String(error.message) : "No pudimos completar la acción. Inténtalo de nuevo."),
   });
 }
 export function LoanStatus({ loan }: { loan: AdminLoan }) {

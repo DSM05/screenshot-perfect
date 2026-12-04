@@ -41,3 +41,4 @@ use the editor.
 - Administration uses a protected parent layout and loader-backed React Query screens; RLS and administrator-checked RPCs authorize every mutation independently.
 - Bibliographic edits never write inventory counters; transactional inventory RPCs preserve checked-out copies, and referenced books cannot be deleted because loan history must remain intact.
 - Administrator email edits run in an authenticated server function to keep Auth and profile email aligned; never expose privileged clients to the browser.
+- Keep cover storage private; BookCover obtains temporary signed image URLs for authenticated readers and falls back when an image fails.

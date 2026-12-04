@@ -18,8 +18,8 @@ export function loanStatus(fechaLimite: string, today: string) {
 }
 export function formatDate(date: string | null) {
   if (!date) return "—";
-  return new Date(`${date.slice(0, 10)}T12:00:00`)
-    .toLocaleDateString("es-PA", { day: "numeric", month: "short", year: "numeric" })
+  return new Date(date.includes("T") ? date : `${date.slice(0, 10)}T12:00:00`)
+    .toLocaleDateString("es-PA", { day: "numeric", month: "short", year: "numeric", ...(date.includes("T") ? { timeZone: "America/Panama" } : {}) })
     .replace(".", "");
 }
 export function cleanSearch(text: string) {
